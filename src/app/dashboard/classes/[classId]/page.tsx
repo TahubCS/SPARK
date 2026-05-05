@@ -385,14 +385,24 @@ export default function ClassOverviewPage({ params }: { params: { classId: strin
 
       // Step 2: Upload to Supabase Storage
       setUploadProgress(50);
+      const uploadBody = new FormData();
+      uploadBody.append("cacheControl", "3600");
+      uploadBody.append("", file);
+
       const uploadRes = await fetch(presignedUrl, {
         method: "PUT",
-        body: file,
-        headers: { "Content-Type": file.type },
+        body: uploadBody,
+        headers: { "x-upsert": "false" },
       });
 
       if (!uploadRes.ok) {
-        toast.error("Upload failed.");
+        const uploadError = await uploadRes.text().catch(() => "");
+        console.error("[Material Upload] Supabase Storage upload failed:", {
+          status: uploadRes.status,
+          statusText: uploadRes.statusText,
+          body: uploadError,
+        });
+        toast.error(uploadError || "Upload failed.");
         setUploading(false);
         return;
       }

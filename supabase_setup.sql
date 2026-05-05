@@ -153,5 +153,6 @@ CREATE INDEX IF NOT EXISTS idx_embeddings_document_id ON embeddings(document_id)
 --   Bucket name: thecrowsnest
 --   Public: false
 -- ============================================================
--- INSERT INTO storage.buckets (id, name, public) VALUES ('thecrowsnest', 'thecrowsnest', false)
--- ON CONFLICT DO NOTHING;
+-- INSERT INTO storage.buckets (id, name, public, file_size_limit)
+-- VALUES ('thecrowsnest', 'thecrowsnest', false, 75 * 1024 * 1024)
+-- ON CONFLICT (id) DO UPDATE SET file_size_limit = 75 * 1024 * 1024;
