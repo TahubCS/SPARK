@@ -8,7 +8,7 @@
 // ============================================================
 
 export const UPLOAD_THRESHOLDS = {
-  maxFileSizeBytes: 20 * 1024 * 1024, // 20 MB
+  maxFileSizeBytes: 75 * 1024 * 1024, // 75 MB
   maxPagesAuto: 300,
   minExtractChars: 120,
   minOcrChars: 80,
@@ -78,7 +78,7 @@ export type ReasonCode =
 export const REASON_MESSAGES: Record<ReasonCode, string> = {
   unsupported_type: "This file type is not supported.",
   mime_extension_mismatch: "File extension does not match file type.",
-  file_too_large: "File is too large. Max is 20 MB.",
+  file_too_large: "File is too large. Max is 75 MB.",
   magic_bytes_mismatch: "Could not verify file format.",
   invalid_filename: "File name is invalid.",
   duplicate_content: "Similar material was already uploaded recently.",

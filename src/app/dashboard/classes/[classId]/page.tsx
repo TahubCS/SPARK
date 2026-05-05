@@ -41,7 +41,7 @@ const POPULARITY_PURPLE = { h: 266, s: 78, l: 62 };
 const REASON_MESSAGES: Record<string, string> = {
   unsupported_type: "This file type is not supported.",
   mime_extension_mismatch: "File extension does not match file type.",
-  file_too_large: "File is too large. Max is 20 MB.",
+  file_too_large: "File is too large. Max is 75 MB.",
   magic_bytes_mismatch: "Could not verify file format.",
   invalid_filename: "File name is invalid.",
   duplicate_content: "Similar material was already uploaded recently.",
@@ -602,7 +602,6 @@ export default function ClassOverviewPage({ params }: { params: { classId: strin
                   {popularityChartMaterials.rankedMaterials.length} ranked
                 </span>
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">Gold marks the most used material. The scale fades to purple at the least used end.</p>
             </div>
 
             {loading ? (
@@ -622,7 +621,7 @@ export default function ClassOverviewPage({ params }: { params: { classId: strin
 
                 <div className="relative pl-8">
                   <div className="absolute bottom-3 left-3 top-3 w-px bg-linear-to-b from-[#f0c24b] via-[#b182f6] to-[#7c3aed]"></div>
-                  <div className="max-h-[42rem] space-y-4 overflow-y-auto pr-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-border">
+                  <div className="max-h-168 space-y-4 overflow-y-auto pr-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-border">
                     {popularityChartMaterials.rankedMaterials.map((material, index) => {
                       const popularity = getMaterialPopularity(material);
                       const widthPercent = Math.max(
@@ -634,7 +633,7 @@ export default function ClassOverviewPage({ params }: { params: { classId: strin
                       return (
                         <div key={material.materialId} className="relative pl-4">
                           <span
-                            className="absolute left-[-22px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full ring-4 ring-background"
+                            className="absolute -left-5.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full ring-4 ring-background"
                             style={{ backgroundColor: barColor }}
                           ></span>
 
