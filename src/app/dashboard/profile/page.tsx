@@ -246,6 +246,14 @@ export default function ProfilePage() {
                   </svg>
                   <span>5 custom study plan generations daily</span>
                 </div>
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <svg className="w-4 h-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" strokeWidth={2} />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8v5" />
+                    <circle cx="12" cy="16.5" r="0.5" fill="currentColor" strokeWidth={1} />
+                  </svg>
+                  <span>Usage based billing coming soon</span>
+                </div>
               </div>
             </div>
           </div>
