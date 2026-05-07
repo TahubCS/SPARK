@@ -5,12 +5,10 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { usePlan } from "@/hooks/usePlan";
 import { resetTour } from "@/components/ui/OnboardingTour";
 
 export default function ProfilePage() {
   const { data: session, update } = useSession();
-  const { plan } = usePlan();
   
   // Form State
   const [firstName, setFirstName] = useState("");
@@ -210,96 +208,45 @@ export default function ProfilePage() {
         </form>
       </div>
 
-      {/* Access/Plan Card */}
-      <div className={`max-w-3xl rounded-2xl border-2 p-8 shadow-sm relative overflow-hidden ${
-        plan === "premium" 
-          ? "border-ecu-gold bg-ecu-gold/5" 
-          : "border-border bg-background"
-      }`}>
-        {/* Decorative gradients */}
-        {plan === "premium" && (
-          <>
-            <div className="absolute top-0 right-0 w-40 h-40 bg-ecu-gold/20 rounded-full -mr-20 -mt-20 blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-40 h-40 bg-ecu-purple/10 rounded-full -ml-20 -mb-20 blur-3xl"></div>
-          </>
-        )}
-        
+      {/* Access Card */}
+      <div className="max-w-3xl rounded-2xl border border-border bg-background p-8 shadow-sm relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-6">
             <div className="flex-1">
               <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                {plan === "premium" ? (
-                  <>
-                    <span className="text-xl">👑</span> Your Premium Plan
-                  </>
-                ) : (
-                  <>
-                    <span className="text-xl">🚀</span> Free Plan
-                  </>
-                )}
+                AI Study Access
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {plan === "premium"
-                  ? "You have access to AI study tools with daily quotas."
-                  : "Access community resources, shared materials, and AI-powered study tools."}
+                You have access to community resources, shared materials, and AI study tools with daily quotas.
               </p>
               
-              {/* Plan features summary */}
+              {/* Access features summary */}
               <div className="mt-4 space-y-2">
-                {plan === "premium" ? (
-                  <>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-ecu-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>25 AI chat messages per day</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-ecu-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>5 custom flashcard generations daily</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-ecu-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>5 custom exam generations daily</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-ecu-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>5 custom study plan generations daily</span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>Unlimited material uploads</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>Community shared resources</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-foreground">
-                      <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>Pre-generated study materials</span>
-                    </div>
-                  </>
-                )}
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <svg className="w-4 h-4 text-ecu-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>25 AI chat messages per day</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <svg className="w-4 h-4 text-ecu-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5 custom flashcard generations daily</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <svg className="w-4 h-4 text-ecu-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5 custom exam generations daily</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <svg className="w-4 h-4 text-ecu-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5 custom study plan generations daily</span>
+                </div>
               </div>
-            </div>
-            
-            <div className="shrink-0 rounded-xl border border-ecu-gold/30 bg-ecu-gold/10 px-4 py-2 text-sm font-bold text-ecu-gold">
-              Included
             </div>
           </div>
         </div>

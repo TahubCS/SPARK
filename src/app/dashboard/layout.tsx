@@ -20,7 +20,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { data: session } = useSession();
   const userName = session?.user?.name || 'Student';
   const userInitial = userName.charAt(0).toUpperCase();
-  const { plan, isAdmin: isPlanAdmin, loading: planLoading } = usePlan();
+  const { isAdmin: isPlanAdmin } = usePlan();
 
   // Basic logic to determine if we are in a specific class
   const classMatch = pathname.match(/\/dashboard\/classes\/([^/]+)/);
@@ -210,18 +210,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
           <div className="flex items-center gap-4">
             <div className="hidden lg:flex items-center gap-2 mr-2">
-              {!planLoading && (
-                <div
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all duration-300 ${
-                    plan === "premium"
-                      ? "bg-ecu-gold/10 border border-ecu-gold/30 text-ecu-gold"
-                      : "bg-muted/40 border border-border/50 text-muted-foreground"
-                  }`}
-                >
-                  <span className="text-sm">{plan === "premium" ? "👑" : "🆓"}</span>
-                  <span className="text-foreground">{plan === "premium" ? "Premium" : "Free"}</span>
-                </div>
-              )}
               <div className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/40 border border-border/50 rounded-full text-[11px] font-bold text-muted-foreground group hover:border-ecu-purple/30 hover:bg-ecu-purple/5 transition-all duration-300">
                 <span className="text-sm group-hover:scale-110 transition-transform">☁️</span>
                 <span className="opacity-70">Storage:</span>
