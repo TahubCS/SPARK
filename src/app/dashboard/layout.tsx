@@ -211,17 +211,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-4">
             <div className="hidden lg:flex items-center gap-2 mr-2">
               {!planLoading && (
-                <Link
-                  href="/pricing"
+                <div
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all duration-300 ${
                     plan === "premium"
-                      ? "bg-ecu-gold/10 border border-ecu-gold/30 text-ecu-gold hover:bg-ecu-gold/20"
-                      : "bg-muted/40 border border-border/50 text-muted-foreground hover:border-ecu-purple/30 hover:bg-ecu-purple/5"
+                      ? "bg-ecu-gold/10 border border-ecu-gold/30 text-ecu-gold"
+                      : "bg-muted/40 border border-border/50 text-muted-foreground"
                   }`}
                 >
                   <span className="text-sm">{plan === "premium" ? "👑" : "🆓"}</span>
                   <span className="text-foreground">{plan === "premium" ? "Premium" : "Free"}</span>
-                </Link>
+                </div>
               )}
               <div className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/40 border border-border/50 rounded-full text-[11px] font-bold text-muted-foreground group hover:border-ecu-purple/30 hover:bg-ecu-purple/5 transition-all duration-300">
                 <span className="text-sm group-hover:scale-110 transition-transform">☁️</span>
@@ -260,19 +259,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     >
                       <span className="text-lg opacity-70 group-hover:opacity-100">⚙️</span>
                       Profile Settings
-                    </Link>
-                    <Link
-                      href="/pricing"
-                      onClick={() => setShowProfileMenu(false)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl hover:bg-ecu-gold/10 hover:text-ecu-gold transition-colors group"
-                    >
-                      <span className="text-lg opacity-70 group-hover:opacity-100">💎</span>
-                      Subscription
-                      {!planLoading && (
-                        <span className={`ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full ${plan === "premium" ? "bg-ecu-gold/15 text-ecu-gold" : "bg-muted text-muted-foreground"}`}>
-                          {plan === "premium" ? "Premium" : "Free"}
-                        </span>
-                      )}
                     </Link>
                     <button 
                       onClick={() => { setShowProfileMenu(false); toast.info("Help Center — coming soon!"); }}

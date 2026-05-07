@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -211,7 +210,7 @@ export default function ProfilePage() {
         </form>
       </div>
 
-      {/* Subscription/Plan Card */}
+      {/* Access/Plan Card */}
       <div className={`max-w-3xl rounded-2xl border-2 p-8 shadow-sm relative overflow-hidden ${
         plan === "premium" 
           ? "border-ecu-gold bg-ecu-gold/5" 
@@ -241,8 +240,8 @@ export default function ProfilePage() {
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
                 {plan === "premium"
-                  ? "You have access to all premium features including AI tools with daily quotas."
-                  : "Access community resources and shared materials. Upgrade to unlock AI-powered study tools."}
+                  ? "You have access to AI study tools with daily quotas."
+                  : "Access community resources, shared materials, and AI-powered study tools."}
               </p>
               
               {/* Plan features summary */}
@@ -299,22 +298,8 @@ export default function ProfilePage() {
               </div>
             </div>
             
-            {/* Action buttons */}
-            <div className="shrink-0 flex gap-3">
-              {plan === "premium" ? (
-                <Button
-                  onClick={() => router.push("/pricing")}
-                  className="bg-ecu-gold hover:bg-ecu-gold/90 text-slate-900 font-bold"
-                >
-                  Manage Plan
-                </Button>
-              ) : (
-                <Link href="/pricing">
-                  <Button className="bg-ecu-purple hover:bg-ecu-purple/90 text-white font-bold">
-                    Upgrade to Premium
-                  </Button>
-                </Link>
-              )}
+            <div className="shrink-0 rounded-xl border border-ecu-gold/30 bg-ecu-gold/10 px-4 py-2 text-sm font-bold text-ecu-gold">
+              Included
             </div>
           </div>
         </div>

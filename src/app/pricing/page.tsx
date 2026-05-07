@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useState, useEffect } from "react";
-import { toast } from "sonner";
+import { Suspense } from "react";
 import { usePlan } from "@/hooks/usePlan";
 
 
@@ -31,43 +29,7 @@ const PREMIUM_FEATURES = [
 ];
 
 function PricingContent() {
-  const { plan, loading, refetch } = usePlan();
-  const searchParams = useSearchParams();
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
-  const [upgrading, setUpgrading] = useState(false);
-
-  useEffect(() => {
-    const checkout = searchParams.get("checkout");
-    if (checkout === "pending") {
-      toast.info("Stripe checkout is not yet configured. This is a placeholder.");
-    } else if (checkout === "success") {
-      toast.success("Payment received. Updating your plan...");
-      void refetch();
-    } else if (checkout === "cancelled") {
-      toast.error("Checkout was cancelled.");
-    }
-  }, [refetch, searchParams]);
-
-  const handleUpgrade = async () => {
-    setUpgrading(true);
-    try {
-      const res = await fetch("/api/subscription/create-session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: billingCycle === "monthly" ? "premium_monthly" : "premium_annual" }),
-      });
-      const data = await res.json();
-      if (data.success && data.data?.url) {
-        window.location.href = data.data.url;
-      } else {
-        toast.error(data.message || "Failed to start checkout.");
-      }
-    } catch {
-      toast.error("Network error. Please try again.");
-    } finally {
-      setUpgrading(false);
-    }
-  };
+  const { plan, loading } = usePlan();
 
   return (
     <div className="min-h-screen bg-background">
@@ -82,24 +44,8 @@ function PricingContent() {
             Choose Your Plan
           </h1>
           <p className="text-muted-foreground mt-3 text-lg max-w-2xl mx-auto">
-            Everyone gets access to shared community resources. Upgrade to Premium for personalized AI-powered study tools.
+            Everyone currently has access to shared community resources and personalized AI-powered study tools.
           </p>
-
-          {/* Billing toggle */}
-          <div className="mt-8 inline-flex items-center gap-3 bg-muted/50 rounded-full p-1 border border-border">
-            <button
-              onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${billingCycle === "monthly" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              Monthly
-            </button>
-            <button
-              onClick={() => setBillingCycle("annual")}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${billingCycle === "annual" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              Annual <span className="text-xs text-green-600 font-bold ml-1">Save 17%</span>
-            </button>
-          </div>
         </div>
 
         {loading ? (
@@ -166,9 +112,8 @@ function PricingContent() {
                 <h2 className="text-2xl font-bold text-foreground">Premium</h2>
                 <div className="mt-2">
                   <span className="text-4xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-ecu-purple to-ecu-gold">
-                    {billingCycle === "monthly" ? "$9.99" : "$99.99"}
+                    Included
                   </span>
-                  <span className="text-muted-foreground ml-1">/{billingCycle === "monthly" ? "mo" : "yr"}</span>
                 </div>
                 <p className="text-sm text-muted-foreground mt-2">
                   Personalized AI study tools with daily generation quotas.
@@ -189,13 +134,9 @@ function PricingContent() {
                   Your Current Plan
                 </div>
               ) : (
-                <button
-                  onClick={handleUpgrade}
-                  disabled={upgrading}
-                  className="w-full py-3 rounded-xl bg-linear-to-r from-ecu-purple to-ecu-gold text-white font-bold text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 cursor-pointer"
-                >
-                  {upgrading ? "Starting checkout..." : "Upgrade to Premium"}
-                </button>
+                <div className="w-full py-3 rounded-xl border border-ecu-gold/30 bg-ecu-gold/10 text-center text-sm font-bold text-ecu-gold">
+                  Included for all users
+                </div>
               )}
             </div>
           </div>

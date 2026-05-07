@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 interface UpgradePromptProps {
   featureName: string;
 }
@@ -14,16 +12,13 @@ export default function UpgradePrompt({ featureName }: UpgradePromptProps) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
-      <h3 className="text-xl font-bold text-foreground mb-2">Premium Feature</h3>
+      <h3 className="text-xl font-bold text-foreground mb-2">Included Feature</h3>
       <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-        Upgrade to Premium to {featureName}. Free users can still access the shared community resources above.
+        {featureName} is available with the current daily quotas. You can still access the shared community resources above.
       </p>
-      <Link
-        href="/pricing"
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-ecu-purple to-ecu-gold text-white font-bold text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
-      >
-        <span>👑</span> Upgrade to Premium
-      </Link>
+      <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ecu-gold/30 bg-ecu-gold/10 text-ecu-gold font-bold text-sm">
+        <span>👑</span> Included
+      </div>
     </div>
   );
 }
